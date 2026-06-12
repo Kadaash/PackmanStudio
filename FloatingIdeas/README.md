@@ -441,7 +441,7 @@ FloatingIdeas/
     │   ├── file_tools.py              ← Group C: read, edit_ini_key, edit_manifest, diff
     │   └── search_tools.py            ← Group D: find_file, find_key, find_section, snapshot
     └── examples/
-        ├── system_prompt.txt          ← Paste into RooCode custom mode to activate
+        ├── system_prompt.txt          ← Paste into AI assistant custom mode to activate
         ├── example_prompts.md         ← All 7 example prompt chains with actual CLI commands
         └── mcp_config.json            ← Ready-to-paste MCP config for Claude Desktop / VS Code
 ```
@@ -485,13 +485,13 @@ FloatingIdeas/
 - [x] `sign_bundle` → `packman.py sign -t vos3 -s dev|prod`
 - [x] `gen_removal` → `packman.py gen_removal -t vos3`
 
-### Phase 6 — RooCode Integration ✅ (replaces original bridge.py plan)
+### Phase 6 — AI Assistant Integration ✅ (replaces original bridge.py plan)
 - [x] `cli.py` — thin CLI entry point: `tool_name + JSON args → dispatch() → stdout JSON`
-- [x] `examples/system_prompt.txt` — paste into RooCode custom mode to activate
+- [x] `examples/system_prompt.txt` — paste into AI assistant custom mode to activate
 - [x] `examples/example_prompts.md` — 7 worked examples with actual CLI commands
 
-**How it works:** RooCode (VS Code Copilot) IS the LLM bridge. Paste `system_prompt.txt`
-into a RooCode custom mode. RooCode reasons about what tools to call, runs
+**How it works:** An AI coding assistant (e.g. VS Code Copilot or any IDE AI integration) IS the LLM bridge. Paste `system_prompt.txt`
+into a custom AI assistant mode. The AI assistant reasons about what tools to call, runs
 `python FloatingIdeas/llm_packman/cli.py <tool> '<args_json>'` via `execute_command`,
 reads the JSON output, and replies in natural language. No separate LLM subscription,
 no `bridge.py`, no MCP server required.
@@ -538,7 +538,7 @@ The MCP server is an **alternative** to the CLI bridge (`cli.py`). Both use the 
 
 | | CLI bridge (`cli.py`) | MCP server (`mcp_server.py`) |
 |--|--|--|
-| Works with RooCode / VS Code Copilot | ✅ via `execute_command` | ✅ via native MCP tool calling |
+| Works with IDE AI integration / VS Code Copilot | ✅ via `execute_command` | ✅ via native MCP tool calling |
 | Works with Claude Desktop | ❌ | ✅ |
 | Works with Cursor | ❌ | ✅ |
 | Requires `mcp` package | ❌ | ✅ |
@@ -642,11 +642,11 @@ It should list all 28 tools across Groups A–D without you doing anything else.
 If MCP doesn't work in your org environment:
 
 1. Delete `FloatingIdeas/llm_packman/mcp_server.py` and `mcp_schema.py` (optional cleanup)
-2. Switch back to the CLI bridge in RooCode:
+2. Switch back to the CLI bridge in your AI assistant:
    ```bash
    python FloatingIdeas/llm_packman/cli.py get_workspace_snapshot '{}'
    ```
-3. Paste `examples/system_prompt.txt` into your RooCode custom mode — everything works as before.
+3. Paste `examples/system_prompt.txt` into your AI assistant custom mode — everything works as before.
 
 **Nothing else changes.** `tool_registry.py`, `workspace.py`, and all `tools/*.py` are untouched by the MCP addition.
 
