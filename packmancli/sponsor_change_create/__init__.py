@@ -1,0 +1,2 @@
+from .sponsor_change_create import SponsorChangeCreateCommand
+command_class = SponsorChangeCreateCommand

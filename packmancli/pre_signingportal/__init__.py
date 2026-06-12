@@ -1,0 +1,2 @@
+from .pre_signingportal import PreSigningPortalCommand
+command_class = PreSigningPortalCommand

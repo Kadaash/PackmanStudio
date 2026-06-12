@@ -1,0 +1,67 @@
+:root {
+    --Dlfile-color: LightGreen;
+    --Bundle-color: LightBlue;
+    --Package-color: Thistle;
+    --UPfile-color: Thistle;
+    --Signature-color: Wheat;
+    --Manifest-color: Lavender;
+    --Error-color: LightCoral;
+    --Warning-color: Gold;
+    --vos1-color: DarkGreen;
+    --vos2-color: indigo;
+    --vos3-color: purple;
+
+}
+span.cartouche, span.cartouche-fixed, span.cartouche-sm {
+    display: inline-block;
+    vertical-align:middle;
+    text-align: center;
+    border-radius: 10px;
+}
+span.cartouche-sm, span.cartouche-fixed {
+    font-size: x-small;
+}
+span.cartouche-sm {
+    color: white;
+    padding: 2px;
+}
+span.cartouche-fixed {
+    color: DarkSlateGray;
+    width: 65px;
+    content: attr(data-ctext);
+}
+span.cartouche-fixed:before {
+    content: attr(data-ctext);
+}
+
+textarea {
+    overflow-y: scroll;
+}
+
+.dlfile { color: var(--Dlfile-color); }
+.bundle { color: var(--Bundle-color); }
+.package { color: var(--Package-color); }
+.upfile { color: var(--UPfile-color); }
+.signature { color: var(--Signature-color); }
+.manifest { color: var(--Manifest-color); }
+
+.bg-dlfile { background-color: var(--Dlfile-color); }
+.bg-bundle { background-color: var(--Bundle-color); }
+.bg-package { background-color: var(--Package-color); }
+.bg-upfile { background-color: var(--UPfile-color); }
+.bg-signature { background-color: var(--Signature-color); }
+.bg-manifest { background-color: var(--Manifest-color); }
+.bg-vos1 { background-color: var(--vos1-color); }
+.bg-vos2 { background-color: var(--vos2-color); }
+.bg-vos3 { background-color: var(--vos3-color); }
+
+.valbadge {
+    cursor: pointer;
+}
+.nodelink {
+    cursor: pointer;
+    margin: 3px;
+}
+.ddselected {
+    background-color: var(--bs-gray-200);
+}

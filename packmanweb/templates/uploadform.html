@@ -1,0 +1,36 @@
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+  <ul class=flashes>
+    {% for message in messages %}
+      <li>{{ message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+{% endwith %}
+
+<strong>Select file, type and platform</strong><br><br>
+
+<form id="uploadform" method="post" enctype="multipart/form-data" style="display:inline-block;">
+  <div class="input-group m-1">
+    <input type="file" class="form-control" id="ingredient_file">
+  </div>
+  <select id="filetype" class="form-select m-1">
+    <option value="Dlfile">Dlfile</option>
+    <option value="Bundle">Bundle</option>
+    <option value="Package">Package</option>
+    <option value="UPfile">UPfile</option>
+  </select>
+  <select id="platform" class="form-select form-select-sm m-1">
+    {% for p in platform_list %}
+    <option value="{{ p }}" SELECTED>{{ p }}</option>
+    {% endfor %}
+  </select>
+  <br>
+  <div id="progress" class="progress m-1 d-none">
+    <div id="progress-bar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%">0%</div>
+  </div>
+  <button id="upload" type="button" class="btn btn-primary m-1 btn-sm" disabled>
+    <span id="upload-spinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+    <span id="upload-text">Add</span>
+  </button>
+</form>

@@ -1,0 +1,213 @@
+{% extends "layout.html" %}
+
+{% block head %}
+  <title>Packman v{{version}}</title>
+{% endblock %}
+
+{% block body %}
+
+<body class="position-absolute d-flex flex-column w-100 h-100">
+  <top class="flex-shrink-0 d-flex bg-dark text-white">
+    <div class="me-auto">
+      <span class="fs-4 fw-bold">Packman <a id="opensiteinfo" href="#"><i class="fs-6 bi bi-info-circle m-2 text-white"></i></a>
+      </span>
+    </div>
+    <div class="ms-auto">
+      <a href="https://www.verifone.com"><img style="height:1.2rem;margin-top: 10px;margin-right: 10px;" src='/static/verifone-logo.png'/></a>
+    </div>
+  </top>
+
+  <catalog class="flex-shrink-0 d-flex bg-dark">
+    <div class="d-flex m-1 me-auto">
+      <!-- add -->
+      <button id="catalogadd" type="button" class="btn btn-primary m-1 btn-sm" data-bs-toggle="tooltip" title="Add to catalog">Add</button>
+      <!-- remove -->
+      <button id="catalogremove" type="button" class="btn btn-danger m-1 btn-sm d-none" data-bs-toggle="tooltip" title="Remove from catalog">&times;</button>
+      <!-- catalog -->
+      <div id="catalog" class="btn-group m-1 btn-group-sm d-none">
+        <button class="btn btn-light dropdown-toggle btn-sm" type="button" data-bs-toggle="dropdown" data-bs-auto-close="true"></button>
+        <ul id="catalog-list" class="dropdown-menu dropdown-menu-sm"></ul>
+      </div>
+      <!-- validate -->
+      <button id="validate" type="button" class="btn m-1 btn-sm btn-secondary text-nowrap d-none" data-bs-toggle="tooltip" title="Validation report">
+        <i id="validate-unknown" class="fs-6 bi bi-clipboard-fill d-none"></i>
+        <i id="validate-fail" class="fs-6 bi bi-clipboard-x-fill d-none"></i>
+        <i id="validate-ok" class="fs-6 bi bi-clipboard-check-fill d-none"></i>
+        <span id="validate-nberrors" class="badge rounded-pill bg-danger d-none"></span>
+        <span id="validate-nbwarnings" class="badge rounded-pill bg-warning d-none"></span>
+      </button>
+      <!-- bread crumbs -->
+      <div class="flex-shrink-0">
+        <div id="breadcrumbs" class="position-relative top-50 start-0 bg-dark d-inline-block translate-middle-y fs-6 text-white"></div>
+      </div>
+
+    </div>
+  </catalog>
+  <tools class="flex-shrink-0 d-flex bg-light border-bottom">
+    <div id="toolbar" class="btn-toolbar justify-content-between w-100 d-none" role="toolbar">
+      <div>
+        <div class="btn-group m-1" role="group">
+          <!-- new project -->
+          <button id="createproject" type="button" class="btn btn-secondary btn-sm text-nowrap" data-bs-toggle="tooltip" title="Create project">
+            <i class="fs-6 bi bi-pen-fill"></i>
+          </button>
+        <!-- special exports -->
+        <div id="export" class="btn-group">
+          <button class="btn btn-secondary btn-sm dropdown-toggle fs-6" type="button" data-bs-toggle="dropdown" data-bs-auto-close="true" data-bs-toggle="tooltip" title="Export">
+            <i class="fs-6 bi bi-box-arrow-down"></i>
+          </button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" data-exporttype="normal" href="#">Export</a></li>
+            <li><a class="dropdown-item vos12" data-exporttype="presigning" href="#">Export Pre-Signing Portal</a></li>
+            <li><a class="dropdown-item vos12" data-exporttype="postsigning" href="#">Export Post-Signing Portal</a></li>
+          </ul>
+        </div>
+        </div>
+
+        <div id="undoredo" class="btn-group m-1" role="group">
+          <!-- undo -->
+          <button id="undo" type="button" class="btn btn-secondary btn-sm text-nowrap" data-bs-toggle="tooltip" title="Undo">
+            <i class="fs-6 bi bi-arrow-left-short"></i>
+          </button>
+          <!-- redo -->
+          <button id="redo" type="button" class="btn btn-secondary btn-sm text-nowrap" data-bs-toggle="tooltip" title="Redo">
+            <i class="fs-6 bi bi-arrow-right-short"></i>
+          </button>
+        </div>
+        <div id="modify" class="btn-group m-1" role="group">
+          <!-- add files -->
+          <div class="btn-group">
+            <button id="add_files" class="btn btn-primary btn-sm dropdown-toggle fs-6" type="button" data-bs-toggle="dropdown" data-bs-auto-close="true">
+              Add
+            </button>
+            <ul class="dropdown-menu">
+              <li><a id="add-from-catalog" class="dropdown-item" href="#">from catalog</a></li>
+              <li><a id="add-from-disk" class="dropdown-item" href="#">from disk</a></li>
+            </ul>
+          </div>
+          <!-- delete -->
+          <button id="delete" type="button" class="btn btn-danger btn-sm text-nowrap" data-bs-toggle="tooltip" title="Delete selected">
+            <i class="fs-6 bi bi-x"></i>
+          </button>
+        </div>
+        <div id="signer" class="btn-group m-1" role="group">
+          <!-- add files -->
+          <div class="btn-group" role="group">
+            <button id="signer-button" class="btn btn-outline-secondary btn-sm dropdown-toggle fs-6" type="button" data-signer="no" data-bs-toggle="dropdown" data-bs-auto-close="true">
+              No signer
+            </button>
+            <ul id="signer-list" class="dropdown-menu">
+              <li><a class="dropdown-item" data-signer="no" href="#">No signer</a></li>
+              <li><a class="dropdown-item" data-signer="dev" href="#">Dev signer</a></li>
+              <li><a class="dropdown-item vos12" data-signer="local" href="#">Local signer</a></li>
+            </ul>
+          </div>
+          <button id="signer-users" type="button" class="btn btn-outline-secondary btn-sm vos12" data-bs-toggle="tooltip" title="Signer users">
+            <i class="fs-6 bi bi-card-list"></i>
+          </button>
+        </div>
+      </div>
+        <div id="searchgroup" class="input-group input-group-sm m-1">
+          <button id="search" class="btn btn-secondary" type="button" id="button-addon2"><i class="fs-6 bi bi-search"></i></button>
+          <input id="searchinput" type="text" class="form-control" placeholder="search...">
+        </div>
+      </div>
+  </tools>
+
+
+<main class="d-flex overflow-auto">
+  <div id="treeScrollParent" class="overflow-auto flex-shrink-0 pe-3">
+    <div>
+    <table id="tree" class="table table-sm table-striped text-nowrap">
+      <colgroup>
+        <col width="400px" />
+        <col width="*" />
+        <col width="*" />
+        <col width="*" />
+        <col width="*" />
+        <col width="*" />
+        <col width="*" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th></th>
+          <th>User</th>
+          <th>Mode</th>
+          <th>Size</th>
+          <th>A-user</th>
+          <th>A-group</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td></td>
+          <td class="small alignRight"></td>
+          <td class="small"></td>
+          <td class="small"></td>
+          <td class="small"></td>
+          <td class="small"></td>
+          <td class="small"></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <div class="container overflow-auto">
+    <div class="row justify-content-center">
+      <div id="viewcontent" class="col col-auto"></div>
+    </div>
+  </div>
+</main>
+</body>
+
+<!-- Modal -->
+<div id="mainmodal" class="modal fade" tabindex="-1">
+  <div id="mainmodal-container" class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 id="mainmodal-title" class="modal-title" ></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div id="mainmodal-body" class="modal-body" ></div>
+    </div>
+  </div>
+</div>
+
+<!-- Validation report -->
+<div id="validation_report" class="container d-none">
+  <h3>Validation of '<span id="valreport-object"></span>' for '<span id="valreport-platform"></span>'</h3>
+    <strong>Errors:</strong> <span id="valreport-nberrors" class="badge rounded-pill bg-danger"></span><br>
+    <strong>Warnings:</strong> <span id="valreport-nbwarnings" class="badge rounded-pill bg-warning"></span><br>
+    <br>
+    <table id="valreport-table" class='table table-sm table-striped table-bordered text-nowrap'>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Severity</th>
+            <th>Category</th>
+            <th>Node</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody id="valreport-rows"></tbody>
+    </table>
+</div>
+
+<!-- Please wait dialog content -->
+<div id="pleasewait" class="container d-none">
+  Please wait<br><div class="spinner-border text-primary" role="status"></div>
+</div>
+
+<!-- Toast content -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+  <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <strong class="me-auto"><i class="fs-6 bi bi-exclamation-triangle-fill m-2 text-danger"></i> Error</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div id="toast-body" class="toast-body"></div>
+  </div>
+</div>
+
+{% endblock %}

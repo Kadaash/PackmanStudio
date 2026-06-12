@@ -1,0 +1,583 @@
+{
+   "$schema": "https://json-schema.org/draft/2019-09/schema",
+   "$id": "https://www.verifone.com/json_schemas/vos/packaging/1.0.0/manifest_schema.json",
+   "description": "Schema definition for bundle manifest files in vos3 packaging",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+      "$schema": {
+         "description": "Schema uri used",
+         "enum": [
+            "https://www.verifone.com/json_schemas/vos/packaging/1.0.0/manifest_schema.json"
+         ]
+      },
+      "datetime": {
+         "description": "UTC date and time of file creation",
+         "type": "string"
+      },
+      "name": {
+         "description": "Bundle name",
+         "$ref": "#/$defs/bundle_name"
+      },
+      "display_text": {
+         "description": "Deprecated, will be ignored",
+         "type": "string"
+      },
+      "version": {
+         "description": "Bundle version",
+         "$ref": "#/$defs/bundle_version"
+      },
+      "version_extension": {
+         "description": "Bundle version extension",
+         "type": "string"
+      },
+      "packager": {
+         "description": "Packager information",
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+            "name": {
+               "description": "packager name",
+               "type": "string"
+            },
+            "version": {
+               "description": "packager version",
+               "type": "string"
+            }
+         },
+         "required": [
+            "name",
+            "version"
+         ]
+      },
+      "ar_counter": {
+         "description": "Anti rollback counter",
+         "$ref": "#/$defs/ar_counter"
+      },
+      "user": {
+         "description": "User",
+         "$ref": "#/$defs/user"
+      },
+      "user_membership": {
+         "description": "Secondary groups membership of user",
+         "type": "array",
+         "items": {
+            "$ref": "#/$defs/access_group"
+         }
+      },
+      "signers": {
+         "description": "list of signers",
+         "type": "array",
+         "items": {
+            "$ref": "#/$defs/signer"
+         }
+      },
+      "software_platforms": {
+         "description": "Software platforms",
+         "type": "array",
+         "items": {
+            "type": "string",
+         "enum": [
+            "vos3"
+            ]
+         }
+      },
+      "hardware_platforms": {
+         "description": "Hardware platform",
+         "type": "array",
+         "items": {
+            "type": "string",
+            "enum": [
+               "neo",
+               "neo2",
+               "vegas"
+            ]
+         }
+      },
+      "tags": {
+         "description": "tags",
+         "type": "array",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "name": {
+                  "description": "tag name",
+                  "type": "string"
+               },
+               "value": {
+                  "description": "tag value",
+                  "type": "string"
+               }
+            },
+            "required": [
+               "name",
+               "value"
+            ]
+         }
+      },
+      "sponsor_change": {
+         "description": "sponsor unlock / change",
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+            "current_sponsor": {
+               "description": "current sponsor",
+               "$ref": "#/$defs/sponsor"
+            },
+            "new_sponsor": {
+               "description": "new sponsor",
+               "$ref": "#/$defs/sponsor"
+            },
+            "replayable": {
+               "description": "replayable",
+               "type": "boolean",
+               "default": false
+            }
+         },
+         "required": [
+            "current_sponsor"
+         ]
+      },
+      "bundle_remove": {
+         "description": "bundles to be deleted",
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+            "users": {
+               "description": "list of users",
+               "type": "array",
+               "items": {
+                   "oneOf" : [
+                         {
+                             "$ref": "#/$defs/user"
+                         }, {
+                             "$ref": "#/$defs/user_wildcard"
+                         }
+                     ]
+               }
+            },
+            "bundles": {
+               "description": "bundles",
+               "type": "array",
+               "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                     "name": {
+                        "description": "Bundle name",
+                        "$ref": "#/$defs/bundle_name"
+                     },
+                     "version": {
+                        "description": "Bundle version",
+                        "$ref": "#/$defs/bundle_version"
+                     }
+                  },
+                  "required": [
+                     "name"
+                  ]
+               }
+            }
+         }
+      },
+      "hook": {
+         "description": "installation hook",
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+            "when": {
+               "description": "When should hook be started",
+               "enum": [
+                  "before_dlfile",
+                  "after_dlfile",
+                  "installer"
+               ]
+            },
+            "executable": {
+               "description": "Path of executable",
+               "$ref": "#/$defs/relative_path"
+            },
+            "keep_manifest": {
+               "description": "Whether this manifest should be kept",
+               "type": "boolean",
+               "default": true
+            },
+            "timeout": {
+               "description": "Timeout for hook execution in seconds ",
+               "type": "number",
+               "default": 300
+            }
+         },
+         "required": [
+            "when",
+            "executable"
+         ]
+      },
+      "owned_bundles": {
+         "type": "array",
+         "minItems": 1,
+         "items": {
+            "$ref": "#/$defs/bundle_name"
+         }
+      },
+      "requires": {
+         "description": "list of requirements",
+         "type": "array",
+         "minItems": 1,
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "bundle": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                     "name": {
+                        "description": "bundle name",
+                        "$ref": "#/$defs/bundle_name"
+                     },
+                     "version_ranges": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                           "$ref": "#/$defs/version_range"
+                        }
+                     }
+                  },
+                  "required": [
+                     "name"
+                  ]
+               },
+               "sponsors": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                     "$ref": "#/$defs/sponsor"
+                  }
+               },
+               "serial_numbers": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                     "$ref": "#/$defs/serial_number"
+                  }
+               }
+            }
+         }
+      },
+      "target": {
+         "description": "target for this bundle",
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+            "include": {
+               "description": "matching statements for include",
+               "$ref": "#/$defs/target_item"
+            },
+            "exclude": {
+               "description": "matching statements for exclude",
+               "$ref": "#/$defs/target_item"
+            }
+         }
+      },
+      "digest_algorithm": {
+         "description": "Digest algorithm used",
+         "$ref": "#/$defs/digest_algorithm"
+      },
+      "packages": {
+         "description": "list packages of this bundle",
+         "type": "array",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "name": {
+                  "description": "package name",
+                  "$ref": "#/$defs/package_name"
+               },
+               "type": {
+                  "description": "package type",
+                  "$ref": "#/$defs/package_type"
+               },
+               "group": {
+                  "description": "group",
+                  "$ref": "#/$defs/owner_group"
+               },
+               "umask": {
+                  "description": "mask",
+                  "$ref": "#/$defs/umask"
+               },
+               "capabilities": {
+                  "description": "list of requested file capabilities for non-hook packages",
+                  "$ref": "#/$defs/capabilities"
+               },
+               "hook_capabilities": {
+                  "description": "list of requested file capabilities for hook packages",
+                  "$ref": "#/$defs/capabilities"
+               },
+               "contents": {
+                  "description": "package contents",
+                  "type": "array",
+                  "items": {
+                     "type": "object",
+                     "additionalProperties": false,
+                     "properties": {
+                        "location": {
+                           "description": "location",
+                           "$ref": "#/$defs/relative_path"
+                        },
+                        "digest": {
+                           "description": "Digest",
+                           "$ref": "#/$defs/base64"
+                        }
+                     },
+                     "required": [
+                        "location",
+                        "digest"
+                     ]
+                  }
+               }
+            },
+            "required": [
+               "name",
+               "type",
+               "contents"
+            ]
+         }
+      }
+   },
+   "required": [
+      "$schema",
+      "datetime",
+      "name",
+      "version",
+      "user",
+      "software_platforms"
+   ],
+   "$defs": {
+      "bundle_name": {
+         "type": "string",
+         "pattern": "^[^ #%/:&?*'!|<>{}\\=@]+$"
+      },
+      "package_name": {
+         "type": "string",
+         "pattern": "^[^ #%/:&?*'!|<>{}\\=@]+$"
+      },
+      "relative_path": {
+         "type": "string",
+         "pattern": "^[^/ #%:&?*'!|<>{}\\=@][^ #%:&?*'!|<>{}\\=@]*$"
+      },
+      "base64": {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9+/=]+$"
+      },
+      "bundle_version": {
+         "type": "string",
+         "pattern": "^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*)){2,}$"
+      },
+      "ar_counter": {
+         "type": "integer",
+         "minimum": 0
+      },
+      "user": {
+         "type": "string",
+         "pattern": "^root|usr([1-9]|1[0-6])|sys_[a-z0-9_]{1,60}?$"
+      },
+      "user_wildcard": {
+         "type": "string",
+         "pattern": "^all_usr|all_sys$"
+      },
+      "owner_group": {
+         "type": "string",
+         "pattern": "^users|share|system|usr([1-9]|1[0-6])sys$"
+      },
+      "access_group": {
+         "type": "string",
+         "enum": [
+            "secproc_cmd",
+            "secproc_console",
+            "secproc_mdb",
+            "framebuffer"
+         ]
+      },
+      "umask": {
+         "type": "string",
+         "pattern": "^[0-7]{3}$"
+      },
+      "device_name": {
+         "type": "string",
+         "enum": [
+            "P630",
+            "M425",
+            "M450"
+         ]
+      },
+      "regex": {
+         "type": "string"
+      },
+      "serial_number": {
+         "type": "string",
+         "pattern": "^[0-9]{3}-[0-9]{3}-[0-9]{3}$"
+      },
+      "sponsor": {
+         "type": "string",
+         "pattern": "^[0-9]{6}$"
+      },
+      "digest_algorithm": {
+         "type": "string",
+         "enum": [
+            "sha512"
+         ]
+      },
+      "package_type": {
+         "type": "string",
+         "enum": [
+            "system_ro",
+            "user_ro",
+            "font_ro",
+            "kernel_ro",
+            "cpapp_ro",
+            "versioned_data",
+            "share_system_versioned_data",
+            "share_users_versioned_data",
+            "share_all_versioned_data",
+            "data",
+            "installer_hook",
+            "system_hook",
+            "instant_hook",
+            "user_hook"
+         ]
+      },
+      "target_item": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+            "devices": {
+               "description": "device names with wildcards",
+               "type": "array",
+               "minItems": 1,
+               "items": {
+                  "$ref": "#/$defs/regex"
+               }
+            },
+            "dt_names": {
+               "description": "device tree names with wildcards",
+               "type": "array",
+               "minItems": 1,
+               "items": {
+                  "$ref": "#/$defs/regex"
+               }
+            },
+            "serial_numbers": {
+               "description": "serial numbers with wildcards",
+               "type": "array",
+               "minItems": 1,
+               "items": {
+                  "$ref": "#/$defs/regex"
+               }
+            }
+         }
+      },
+      "version_range": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+            "version_start": {
+               "description": "start version",
+               "$ref": "#/$defs/bundle_version"
+            },
+            "version_end": {
+               "description": "end version",
+               "$ref": "#/$defs/bundle_version"
+            }
+         }
+      },
+      "capability": {
+         "type": "string",
+         "enum": [
+            "cap_audit_control",
+            "cap_audit_read",
+            "cap_audit_write",
+            "cap_block_suspend",
+            "cap_bpf",
+            "cap_checkpoint_restore",
+            "cap_chown",
+            "cap_dac_override",
+            "cap_dac_read_search",
+            "cap_fowner",
+            "cap_fsetid",
+            "cap_ipc_lock",
+            "cap_ipc_owner",
+            "cap_kill",
+            "cap_lease",
+            "cap_linux_immutable",
+            "cap_mac_admin",
+            "cap_mac_override",
+            "cap_mknod",
+            "cap_net_admin",
+            "cap_net_bind_service",
+            "cap_net_broadcast",
+            "cap_net_raw",
+            "cap_perfmon",
+            "cap_setfcap",
+            "cap_setgid",
+            "cap_setpcap",
+            "cap_setuid",
+            "cap_sys_admin",
+            "cap_sys_boot",
+            "cap_sys_chroot",
+            "cap_sys_module",
+            "cap_sys_nice",
+            "cap_sys_pacct",
+            "cap_sys_ptrace",
+            "cap_sys_rawio",
+            "cap_sys_resource",
+            "cap_sys_time",
+            "cap_sys_tty_config",
+            "cap_syslog",
+            "cap_wake_alarm"
+         ]
+      },
+      "capabilities": {
+         "type": "array",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "location": {
+                  "description": "location",
+                  "$ref": "#/$defs/relative_path"
+               },
+               "fcaps": {
+                  "description": "list of file capabilities",
+                  "type": "array",
+                  "items": {
+                     "$ref": "#/$defs/capability"
+                  }
+               }
+            },
+            "required": [
+               "location",
+               "fcaps"
+            ]
+         }
+      },
+      "signer": {
+         "type": "string",
+         "enum": [
+            "SPONSOR",
+            "SYSALL",
+            "SECURITY",
+            "MW",
+            "SYSTEM",
+            "CP",
+            "SDI",
+            "EMV",
+            "VCL",
+            "VHQ",
+            "REPAIR",
+            "MANUF"
+         ]
+      }
+   }
+}

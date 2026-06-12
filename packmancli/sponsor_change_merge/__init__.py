@@ -1,0 +1,2 @@
+from .sponsor_change_merge import SponsorChangeMergeCommand
+command_class = SponsorChangeMergeCommand

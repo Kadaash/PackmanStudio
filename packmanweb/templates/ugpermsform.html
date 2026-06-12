@@ -1,0 +1,49 @@
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+  <ul class=flashes>
+    {% for message in messages %}
+      <li>{{ message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+{% endwith %}
+
+{% macro rwx(who) -%}
+  <div class="form-check">
+    <label class="form-check-label" for="{{who}}">r</label>
+    <input class="form-check-input checkbox" type="checkbox" name="{{who}}_r" value="{{who}}_r">
+  </div>
+  <div class="form-check">
+    <label class="form-check-label" for="{{who}}">w</label>
+    <input class="form-check-input checkbox" type="checkbox" name="{{who}}_w" value="{{who}}_w">
+  </div>
+  <div class="form-check">
+    <label class="form-check-label" for="{{who}}">x</label>
+    <input class="form-check-input checkbox" type="checkbox" name="{{who}}_x" value="{{who}}_x">
+  </div>
+{%- endmacro %}
+
+<form id="ugperms-form">
+  <div class="row">
+    <div class="col">
+      User
+      <div class="form-check">
+        {{ rwx("u") }}
+      </div>
+    </div>
+    <div class="col">
+      Group
+      <div class="form-check">
+        {{ rwx("g") }}
+      </div>
+    </div>
+    <div class="col">
+      Others
+      <div class="form-check">
+        {{ rwx("o") }}
+      </div>
+    </div>
+  </div>
+  <hr>
+  <button id="perms-set" type="button" class="btn btn-primary m-3 btn-sm">Apply</button>
+</form>

@@ -1,0 +1,23 @@
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+  <ul class=flashes>
+    {% for message in messages %}
+      <li>{{ message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+{% endwith %}
+
+<strong>Select file to add</strong><br><br>
+
+<form id="addfromdiskform" method="post" enctype="multipart/form-data" style="display:inline-block;">
+  <div class="input-group m-1">
+    <input type="file" class="form-control" id="ingredient_file">
+  </div>
+  <div id="progress" class="progress m-1 d-none">
+    <div id="progress-bar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%">0%</div>
+  </div>
+  <button id="addfromdisk" type="button" class="btn btn-primary m-1 btn-sm" disabled>
+    <span id="upload-text">Add</span>
+  </button>
+</form>

@@ -1,0 +1,2 @@
+from .post_signingportal import PostSigningPortalCommand
+command_class = PostSigningPortalCommand

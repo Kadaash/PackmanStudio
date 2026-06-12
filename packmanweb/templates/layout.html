@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="{{url_for('static', filename='bootstrap.min.css')}}" rel="stylesheet" />
+    <link href="{{url_for('static', filename='style.css')}}" rel="stylesheet" />
+    <script src="{{url_for('static', filename='bootstrap.bundle.min.js')}}"></script>
+
+    <link rel="stylesheet" href="{{url_for('static', filename='bootstrap-icons.css')}}" />
+
+    <script src="{{url_for('static', filename='jquery.min.js')}}"></script>
+    <link href="{{url_for('static', filename='skin-win8/ui.fancytree.min.css')}}" rel="stylesheet"/>
+    <script src="{{url_for('static', filename='jquery.fancytree-all-deps.min.js')}}"></script>
+
+    <script src="{{url_for('static', filename='src/jquery.fancytree.dnd5.js')}}"></script>
+    <script src="{{url_for('static', filename='src/jquery.fancytree.edit.js')}}"></script>
+    <script src="{{url_for('static', filename='src/jquery.fancytree.gridnav.js')}}"></script>
+    <script src="{{url_for('static', filename='src/jquery.fancytree.table.js')}}"></script>
+
+    <link href="{{url_for('static', filename='jquery-ui.css')}}" rel="stylesheet"/>
+    <link href="{{url_for('static', filename='jquery.contextMenu.min.css')}}" rel="stylesheet"/>
+    <script src="{{url_for('static', filename='jquery-ui.min.js')}}"></script>
+    <script src="{{url_for('static', filename='jquery.contextMenu.min.js')}}"></script>
+    <script src="{{url_for('static', filename='jquery.ui.position.js')}}"></script>
+
+    <script src="{{url_for('static', filename='packman.js')}}"></script>
+    <script src="{{url_for('static', filename='packman_tree.js')}}"></script>
+    {% block head %}{% endblock %}
+</head>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul class=flashes>
+    {% for category,message in messages %}
+      <li class="{{ category }}">{{ message }}</li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+{% block body %}{% endblock %}
+
+</html>

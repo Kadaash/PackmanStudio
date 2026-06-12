@@ -1,0 +1,53 @@
+{
+  "_comment": "Packman MCP Server — ready-to-paste configuration snippets.",
+  "_comment2": "Copy only the section relevant to your LLM host. Remove _comment keys first.",
+
+  "claude_desktop": {
+    "_doc": "Paste the 'mcpServers' block into %APPDATA%\\Claude\\claude_desktop_config.json",
+    "_doc2": "Replace C:/Copilot/New_Packman with your actual workspace path.",
+    "mcpServers": {
+      "packman": {
+        "command": "python",
+        "args": [
+          "FloatingIdeas/llm_packman/mcp_server.py"
+        ],
+        "cwd": "C:/Copilot/New_Packman"
+      }
+    }
+  },
+
+  "vscode": {
+    "_doc": "Create .vscode/mcp.json in the workspace root with the content below.",
+    "_doc2": "${workspaceFolder} is resolved by VS Code — no manual path needed.",
+    "_doc3": "Also add { \"chat.mcp.enabled\": true } to .vscode/settings.json.",
+    "servers": {
+      "packman": {
+        "type": "stdio",
+        "command": "python",
+        "args": [
+          "${workspaceFolder}/FloatingIdeas/llm_packman/mcp_server.py"
+        ],
+        "cwd": "${workspaceFolder}"
+      }
+    }
+  },
+
+  "cursor": {
+    "_doc": "Add to ~/.cursor/mcp.json (global) or <project>/.cursor/mcp.json (project-level).",
+    "mcpServers": {
+      "packman": {
+        "command": "python",
+        "args": [
+          "FloatingIdeas/llm_packman/mcp_server.py"
+        ],
+        "cwd": "C:/Copilot/New_Packman"
+      }
+    }
+  },
+
+  "prerequisites": {
+    "install_mcp": "pip install mcp",
+    "verify_server": "python FloatingIdeas/llm_packman/mcp_server.py --help",
+    "fallback_cli":  "python FloatingIdeas/llm_packman/cli.py get_workspace_snapshot '{}'"
+  }
+}

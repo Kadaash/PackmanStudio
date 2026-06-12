@@ -1,0 +1,27 @@
+{% macro dic_table(d) -%}
+    <table class="table table-sm table-striped table-bordered">
+    {% for k,v in d.items() %}
+        <tr><td class="font-monospace small text-start w-25">{{k}}</td><td class="font-monospace small text-start">{{v}}</td></tr>
+    {%endfor%}
+    </table>
+{%- endmacro %}
+
+<div>
+  <h4>{{title}}</h4>
+    {% for header, d in dictree.items() %}
+    <h5>{{header}}</h5>
+        <div class="ms-4">
+        {% set firstvalue = d.values()|first %}
+        {% if firstvalue is mapping %}
+            {% for subheader, subd in d.items() %}
+                <p>
+                    <strong>{{subheader}}</strong>
+                        {{ dic_table(subd) }}
+                </p>
+            {% endfor %}
+        {% else %}
+            {{ dic_table(d) }}
+        {% endif %}
+        </div>
+    {%endfor%}
+</div>

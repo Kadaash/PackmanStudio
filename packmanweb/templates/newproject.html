@@ -1,0 +1,11 @@
+<form id="newproject-form">
+  <div class="form-group m-3">
+    <label for="newproject-name" class="fw-bold">Name</label>
+    <input id="newproject-name" type="text" class="form-control form-control-lg" data-src="{{ name }}" value="{{ name }}">
+    <small class="form-text text-muted">Source: {{ name }}</small>
+  </div>
+  <button id="newproject-create" type="submit" class="btn btn-primary m-1 btn-sm">
+    <span id="newproject-spinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+    <span id="newproject-text">Create</span>
+  </button>
+</form>

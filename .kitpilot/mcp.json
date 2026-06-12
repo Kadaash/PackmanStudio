@@ -1,0 +1,25 @@
+{
+	"mcpServers": {
+		"packman": {
+			"command": "python",
+			"args": [
+				"FloatingIdeas/llm_packman/mcp_server.py"
+			],
+			"cwd": ".",
+			"alwaysAllow": [
+				"open_dl_tar",
+				"list_dl_contents",
+				"extract_bundle_from_dl",
+				"read_manifest",
+				"list_bundle_files",
+				"read_file",
+				"edit_ini_key",
+				"edit_manifest",
+				"get_cert_info",
+				"sign_bundle",
+				"gen_removal",
+				"find_key_in_bundles"
+			]
+		}
+	}
+}

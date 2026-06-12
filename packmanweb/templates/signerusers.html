@@ -1,0 +1,52 @@
+{% macro usercheckboxlist(userlist) -%}
+  {% for user in userlist %}
+  <div class="form-check">
+    <label class="form-check-label" for="{{user}}">
+      {{ user.user }}
+    </label>
+    <input class="form-check-input checkbox" type="checkbox" name="{{user.user}}" value="{{user.user}}" {% if user.allowed %}checked{%endif%}>
+  </div>
+  {% endfor %}
+{%- endmacro %}
+
+<form id="signerusers-form">
+  <div class="row">
+    {% if usrlist %}
+    <div class="col">
+      <div class="form-check form-switch">
+        <input class="form-check-input checkbox-all" type="checkbox" name="allusr" value="{{user}}" {% if allusr %}checked{%endif%}>
+        <label class="form-check-label" for="allusr">
+          All usr
+        </label>
+      </div>
+      {{ usercheckboxlist(usrlist) }}
+    </div>
+    {% endif %}
+
+    {% if syslist %}
+    <div class="col">
+      <div class="form-check form-switch">
+        <input class="form-check-input checkbox-all" type="checkbox" name="allsys" value="{{user}}" {% if allsys %}checked{%endif%}>
+        <label class="form-check-label" for="allsys">
+          All sys
+        </label>
+      </div>
+      {{ usercheckboxlist(syslist) }}
+    </div>
+    {% endif %}
+
+    {% if otherlist %}
+    <div class="col">
+      <div class="form-check form-switch">
+        <input class="form-check-input checkbox-all" type="checkbox" name="allother" value="{{user}}" {% if allother %}checked{%endif%}>
+        <label class="form-check-label" for="allother">
+          All other
+        </label>
+      </div>
+      {{ usercheckboxlist(otherlist) }}
+    </div>
+    {% endif %}
+  </div>
+  <hr>
+  <button id="signerusers-set" type="submit" class="btn btn-primary m-3 btn-sm">Apply</button>
+</form>

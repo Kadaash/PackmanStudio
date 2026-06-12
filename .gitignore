@@ -1,0 +1,45 @@
+# Runtime workspace data — user-specific extracted bundles & indexes
+.bundle_index.json
+FloatingIdeas/extracted/
+FloatingIdeas/_cfg_summary.json
+FloatingIdeas/_test_results.txt
+FloatingIdeas/_test_stdout.txt
+FloatingIdeas/_verify_output.txt
+FloatingIdeas/_verify.py
+FloatingIdeas/test_indexer.py
+
+# Actual VOS bundle tarballs (customer data / large binaries)
+*.tar
+dl.remove_user_sample/
+
+# Prod signing certificates (never commit private keys)
+NCR_UPWD-PROD-1.pem
+NCR_UPWD-UAT-1.pem
+*.vrk2.json
+*.uvrk.tar
+*.upwd.tar
+
+# Build artifacts
+built/
+*.spec
+PackmanBuildService.spec
+vfi_packman.egg-info/
+
+# Old/legacy versions
+oldV5/
+newV5/
+Package_manager-*.py
+
+# Logs & cache
+logs/
+packman_service.log
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# IDE / OS
+.roo/
+modern_style.css
+add_package_manager_context_menu.reg
+clear_cert.bat
+keygen_tool.py

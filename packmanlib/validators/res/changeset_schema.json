@@ -1,0 +1,138 @@
+{
+   "$schema": "https://json-schema.org/draft/2019-09/schema",
+   "$id": "https://www.verifone.com/json_schemas/vos/packaging/1.0.0/changeset_schema.json",
+   "description": "Schema definition for changeset files in vos3 packaging",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+      "$schema": {
+         "description": "Schema uri used",
+         "enum": [
+            "https://www.verifone.com/json_schemas/vos/packaging/1.0.0/changeset_schema.json"
+         ]
+      },
+      "datetime": {
+         "description": "UTC date and time of changeset file creation",
+         "type": "string"
+      },
+      "digest_algorithm": {
+         "description": "Digest algorithm used for changeset file digest",
+         "$ref": "#/$defs/digest_algorithm"
+      },
+      "csd_digest": {
+         "description": "Digest value for changeset data file",
+         "$ref": "#/$defs/base64"
+      },
+      "packager": {
+         "description": "Packager information",
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+            "name": {
+               "description": "packager name",
+               "type": "string"
+            },
+            "version": {
+               "description": "packager version",
+               "type": "string"
+            }
+         },
+         "required": [
+            "name",
+            "version"
+         ]
+      },
+      "packages": {
+         "type": "array",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "differential": {
+                  "description": "Allow differential operations",
+                  "type": "boolean",
+                  "default": false
+               },
+               "name": {
+                  "description": "Package name",
+                  "$ref": "#/$defs/package_name"
+               },
+               "operations": {
+                  "type": "array",
+                  "items": {
+                     "type": "object",
+                     "additionalProperties": false,
+                     "properties": {
+                        "operation": {
+                           "description": "Type of operation",
+                           "enum": [
+                              "add",
+                              "copy",
+                              "sbspatch"
+                           ],
+                           "default": "add"
+                        },
+                        "change": {
+                           "description": "Change location in package",
+                           "$ref": "#/$defs/relative_path"
+                        },
+                        "mode": {
+                           "description": "File mode",
+                           "$ref": "#/$defs/mode"
+                        },
+                        "source": {
+                           "description": "Diff source location",
+                           "$ref": "#/$defs/relative_path"
+                        },
+                        "source_size": {
+                           "description": "Source partition image size",
+                           "type": "integer",
+                           "minimum": 0                  
+                        }
+                     },
+                     "required": [
+                        "change"
+                     ]
+                  }
+               }
+            },
+            "required": [
+               "name",
+               "operations"
+            ]
+         }
+      }
+   },
+   "required": [
+      "$schema",
+      "datetime",
+      "digest_algorithm",
+      "csd_digest",
+      "packages"
+   ],
+   "$defs": {
+      "package_name": {
+         "type": "string",
+         "pattern": "^[^ #%/:&?*'!|<>{}\\=@]+$"
+      },
+      "relative_path": {
+         "type": "string",
+         "pattern": "^[^ #%:&?*'!|<>{}\\=@]+$",
+         "pattern": "^[^/].*$"
+      },
+      "base64": {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9+/=]+$"
+      },
+      "mode": {
+         "type": "string",
+         "pattern": "^[0-7]{3,4}$"
+      },
+      "digest_algorithm": {
+         "type": "string",
+         "enum": [
+            "sha512"
+         ]
+      }
+   }
+}

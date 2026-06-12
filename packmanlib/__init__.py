@@ -1,0 +1,3 @@
+
+class PackmanError(Exception):
+    pass
