@@ -274,6 +274,12 @@ PackmanStudio/
 
 ## License
 
-**Proprietary** — Copyright Verifone, Inc. All rights reserved.
+### Packman Engine
+Proprietary — Copyright Verifone, Inc. All rights reserved.
 
-Unauthorized copying, modification, distribution, or use of this software, in whole or in part, is strictly prohibited without the express written consent of Verifone, Inc.
+The core packman engine (`packman.py`, `packmanlib/`, `packmancli/`, `packmanweb/`) is proprietary software owned by Verifone, Inc. Unauthorized copying, modification, distribution, or use of this software, in whole or in part, is strictly prohibited without the express written consent of Verifone, Inc.
+
+### MCP Server & AI Integration Layer
+Copyright © 2025 Prashant Tewari. All rights reserved.
+
+The MCP server and AI integration layer (`FloatingIdeas/llm_packman/`) was independently developed by Prashant Tewari and is not affiliated with or endorsed by Verifone, Inc.
